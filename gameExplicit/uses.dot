@@ -1,0 +1,138 @@
+digraph Imports {
+    rankdir=LR;
+    node [shape=box, style=filled, fillcolor=lightblue];
+
+    Mob
+    Potion
+    Dragon
+    Goblin
+    Skeleton
+    BarrierBrew
+    HealingPotion
+    IronheartElixir
+    Dungeon
+    Hero
+    main
+    mobs
+    potions
+    Room
+    control
+    String
+    Array
+    HashTable
+    algorithm
+    RandomLCG
+    Owner
+    interface
+    conventions
+    Span
+    memory
+
+    Mob -> Array;
+    Mob -> Owner;
+    Mob -> String;
+    Mob -> control;
+    Mob -> interface;
+    Mob -> Potion;
+    Potion -> String;
+    Potion -> control;
+    Potion -> interface;
+    Dragon -> Array;
+    Dragon -> Owner;
+    Dragon -> String;
+    Dragon -> control;
+    Dragon -> interface;
+    Dragon -> Mob;
+    Dragon -> Potion;
+    Goblin -> Array;
+    Goblin -> Owner;
+    Goblin -> String;
+    Goblin -> control;
+    Goblin -> interface;
+    Goblin -> Mob;
+    Goblin -> Potion;
+    Skeleton -> Array;
+    Skeleton -> Owner;
+    Skeleton -> String;
+    Skeleton -> control;
+    Skeleton -> interface;
+    Skeleton -> Mob;
+    Skeleton -> Potion;
+    BarrierBrew -> String;
+    BarrierBrew -> control;
+    BarrierBrew -> interface;
+    BarrierBrew -> Potion;
+    HealingPotion -> String;
+    HealingPotion -> control;
+    HealingPotion -> interface;
+    HealingPotion -> Potion;
+    IronheartElixir -> String;
+    IronheartElixir -> control;
+    IronheartElixir -> interface;
+    IronheartElixir -> Potion;
+    Dungeon -> Array;
+    Dungeon -> String;
+    Dungeon -> algorithm;
+    Dungeon -> control;
+    Dungeon -> Hero;
+    Dungeon -> Room;
+    Hero -> HashTable;
+    Hero -> Owner;
+    Hero -> String;
+    Hero -> control;
+    Hero -> Potion;
+    main -> String;
+    main -> control;
+    main -> RandomLCG;
+    main -> Dungeon;
+    main -> Hero;
+    main -> Room;
+    mobs -> Array;
+    mobs -> Owner;
+    mobs -> String;
+    mobs -> algorithm;
+    mobs -> control;
+    mobs -> Mob;
+    mobs -> Dragon;
+    mobs -> Goblin;
+    mobs -> Skeleton;
+    mobs -> potions;
+    potions -> Array;
+    potions -> Owner;
+    potions -> String;
+    potions -> control;
+    potions -> Potion;
+    potions -> BarrierBrew;
+    potions -> HealingPotion;
+    potions -> IronheartElixir;
+    Room -> Array;
+    Room -> Owner;
+    Room -> String;
+    Room -> algorithm;
+    Room -> control;
+    Room -> Mob;
+    Room -> Potion;
+    Room -> mobs;
+    Room -> potions;
+    control -> conventions;
+    String -> Array;
+    String -> Span;
+    String -> algorithm;
+    String -> control;
+    String -> conventions;
+    String -> memory;
+    Array -> Span;
+    Array -> algorithm;
+    Array -> control;
+    Array -> memory;
+    HashTable -> Array;
+    HashTable -> algorithm;
+    HashTable -> control;
+    algorithm -> control;
+    Owner -> control;
+    Owner -> memory;
+    interface -> control;
+    Span -> control;
+    memory -> control;
+    memory -> conventions;
+}

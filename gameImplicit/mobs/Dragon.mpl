@@ -1,0 +1,44 @@
+"Array"   use
+"String"  use
+"control" use
+
+"interfaces/Potion" use
+
+Dragon: [{
+  name: String;
+  maxHp: Int32;
+  currentHp: Int32;
+  attackPower: Int32;
+  turnCounter: Int32;
+  loot: Potion Array;
+
+  getDamage: [
+    turnCounter 1 + !turnCounter
+    turnCounter 3 mod 0 = [
+      attackPower 3 *
+    ] [
+      attackPower new
+    ] if
+  ];
+  takeDamage: [
+    damage:;
+    damage maxHp 5 / < [damage 2 / @damage set] when
+    0 currentHp damage - max @currentHp set
+  ];
+  isAlive: [currentHp 0 >];
+  getHp: [currentHp new];
+  getAttack: [attackPower new];
+  getName: [name storageAddress @name addressToReference];
+  dropLoot: [loot storageAddress @loot addressToReference];
+
+  assign: [
+    name0: maxHp0: attackPower0: loot0:;;;;
+    name0 @name set
+    maxHp0 @maxHp set
+    maxHp0 @currentHp set
+    attackPower0 @attackPower set
+    @loot0 @loot set
+  ];
+
+  to: [Dragon [.assign] keep];
+}];
